@@ -87,11 +87,17 @@ function mount(el,kind,opts={}){
   const to=kind==='trial'?fields.email:CFG.email;
   const subject=kind==='trial'?'تقرير التشخيص المجاني من منجد':K.subject;
   const link=body=>`mailto:${encodeURIComponent(to).replace('%40','@')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  // Long links are cut or refused by some mail apps.
-  const fits=link(text).length<1900;
+  const phone=kind==='trial'?'':String(CFG.whatsapp||'').replace(/\D/g,'');
+  const chat=body=>`https://wa.me/${phone}?text=${encodeURIComponent(body)}`;
+  // Long links are cut or refused by some apps.
+  const fits=phone?chat(text).length<6000:link(text).length<1900;
+  const mailFits=link(text).length<1900,app=phone?'واتساب':'البريد';
+  const main=phone?`<a class="${fits?'btn':'m-plain'}" target="_blank" rel="noopener" href="${esc(fits?chat(text):'https://wa.me/'+phone)}">${fits?'إرسال عبر واتساب':'فتح واتساب'}</a>`:
+   `<a class="${fits?'btn':'m-plain'}" href="${esc(link(fits?text:'الصق النص هنا'))}">فتح البريد</a>`;
+  const other=phone&&mailFits?`<a class="m-plain" href="${esc(link(text))}">فتح البريد</a>`:'';
   finish(kind==='trial'?'تقريرك جاهز':'طلبك جاهز، وبقيت خطوة الإرسال',
-   (fits?'اضغط «فتح البريد» ثم أرسل الرسالة.':'انسخ النص، ثم افتح البريد والصقه في الرسالة وأرسلها.')+(kind==='trial'?'':` عنواننا: ${CFG.email}`),
-   `<pre></pre><div class="m-row">${fits?'':'<button type="button" class="btn" data-copy>نسخ النص</button>'}<a class="${fits?'btn':'m-plain'}" href="${esc(link(fits?text:'الصق النص هنا'))}">فتح البريد</a>${fits?'<button type="button" class="m-plain" data-copy>نسخ النص</button>':''}</div>`);
+   (fits?`اضغط «${phone?'إرسال عبر واتساب':'فتح البريد'}» ثم أرسل الرسالة.`:`انسخ النص، ثم افتح ${app} والصقه في الرسالة وأرسلها.`)+(kind==='trial'?'':` أو راسلنا على ${CFG.email}`),
+   `<pre></pre><div class="m-row">${fits?'':'<button type="button" class="btn" data-copy>نسخ النص</button>'}${main}${other}${fits?'<button type="button" class="m-plain" data-copy>نسخ النص</button>':''}</div>`);
   el.querySelector('pre').textContent=text;
   el.querySelector('[data-copy]').onclick=async e=>{
    const b=e.currentTarget;
