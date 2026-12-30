@@ -314,7 +314,7 @@ function renderSummary(model){
  return '<article class="q-card summary-card">'+
 
   '<h2 class="q-title" id="q-title" tabindex="-1">خلاصة إجاباتكم</h2>'+
-  '<p class="result-lead">قراءة أولية من إجاباتكم. لا تُرسل إلى الفريق.</p>'+
+  '<p class="result-lead">قراءة أولية من إجاباتكم. لا تُرسل إلى الفريق إلا إذا اخترتم «طلب خدمة» أدناه.</p>'+
   safety+
   (model.hiddenDescription?'<p class="hint">حجبنا الوصف المكتوب عن الخلاصة والطباعة لحماية الخصوصية.</p>':'')+
   renderBoard(board,model)+effects+context+step+
@@ -328,6 +328,7 @@ function render(){
  const app=document.getElementById('app');
  const model=currentModel();
  app.innerHTML=model.done?renderSummary(model):renderQuestion(model);
+ globalThis.MunjidReport?.update(model.done?model:null);
  if(state.focus){
   state.focus=false;
   requestAnimationFrame(()=>{
@@ -599,7 +600,7 @@ document.addEventListener('click',e=>{
   if(atAddedMenu()){cancelEdit();return}
   restoreStep(state.history.length-1);return;
  }
- if(action==='restart'){state.history=[];state.editing=null;resetUi();state.focus=true;state.scroll=true;render();return}
+ if(action==='restart'){globalThis.MunjidReport?.reset();state.history=[];state.editing=null;resetUi();state.focus=true;state.scroll=true;render();return}
  if(action==='print'){window.print();return}
 });
 

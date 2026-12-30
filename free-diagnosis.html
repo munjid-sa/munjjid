@@ -8,12 +8,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assessment.css">
+<link rel="stylesheet" href="assessment.css?v=3">
+<link rel="stylesheet" href="forms.css?v=3">
 </head>
 <body>
 <nav class="nav" aria-label="القائمة الرئيسية"><div class="wrap">
  <a href="index.html#top" aria-label="منجد"><img src="logo-white.png?v=2" alt="منجد"></a>
- <ul><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#services">الخدمات</a></li><li><a href="index.html#journey">كيف نعمل</a></li></ul>
+ <ul><li><a href="index.html#about">من نحن</a></li><li><a href="index.html#services">خدماتنا</a></li><li><a href="index.html#journey">كيف نعمل</a></li><li><a href="index.html#partners">الشراكات</a></li><li><a href="index.html#faq">الأسئلة الشائعة</a></li></ul>
  <a class="btn ghost" href="index.html#services">العودة إلى الخدمات</a>
 </div></nav>
 
@@ -22,7 +23,7 @@
   <img class="buoy-bg" src="buoy.png" alt="">
   <span class="eyebrow">خدمة منجد</span>
   <h1>التشخيص المجاني</h1>
-  <p>اختاروا ما تلاحظونه في عملكم لتظهر لكم النتيجة على هذا الجهاز. لا تُرسل إجاباتكم إلى الفريق، ويمكنكم طباعة النتيجة قبل إغلاق الصفحة.</p>
+  <p>أجب على أسئلة قصيرة عن شركتك، واحصل على تقرير أولي بأبرز الفجوات المحتملة. تبقى إجاباتك في هذه الصفحة ولا تُرسل إلا إذا اخترت ذلك في النهاية.</p>
  </div>
 </header>
 
@@ -30,17 +31,29 @@
  <div id="app">
   <div class="q-card"><p class="hint">جارٍ تجهيز التشخيص…</p></div>
  </div>
+ <section class="finish" id="finish" aria-labelledby="finish-title" hidden>
+  <h2 id="finish-title">اختر ما يناسبك</h2>
+  <div class="finish-grid">
+   <div class="finish-card"><h3>أ) تجربة فقط</h3><p>أدخل بريدك الإلكتروني، ويكون التقرير لك وحدك. لن نتواصل معك بعدها.</p><div id="trialForm"></div></div>
+   <div class="finish-card"><h3>ب) طلب خدمة</h3><p>عبّئ بياناتك، ويكون التقرير لك ونسخة منه لنا، لنتواصل معك ونرتب التشخيص العميق.</p><div id="serviceForm"></div></div>
+  </div>
+  <p class="finish-note">التقرير أولي ومبني على إجاباتك. أما التشخيص العميق فيعتمد على أدلة من داخل شركتك، نتحقق منها معك قبل أي قرار.</p>
+ </section>
 </main>
 
 <footer class="assess-footer"><div class="wrap">
  <img src="logo-white.png?v=2" alt="منجد">
- <span>التشخيص المجاني · قراءة أولية تساعدكم على فهم ما يستحق المراجعة.</span>
+ <div class="foot-links" data-contact><a href="privacy.html">سياسة الخصوصية</a></div>
+ <span>© <span data-year>2026</span> منجد</span>
 </div></footer>
 
 <noscript><div class="wrap assess-shell"><div class="warn">هذه الخدمة تحتاج إلى تشغيل جافاسكربت في المتصفح.</div></div></noscript>
-<script src="assessment-data.js"></script>
-<script src="assessment-flow.js"></script>
-<script src="assessment-results.js"></script>
-<script src="assessment-ui.js"></script>
+<script src="assessment-data.js?v=3"></script>
+<script src="assessment-flow.js?v=3"></script>
+<script src="assessment-results.js?v=3"></script>
+<script src="config.js?v=3"></script>
+<script src="forms.js?v=3"></script>
+<script src="report.js?v=3"></script>
+<script src="assessment-ui.js?v=3"></script>
 </body>
 </html>

@@ -2,14 +2,12 @@
 const root=document.documentElement;
 if(root.classList.contains('js')){
  // hero entrance, in order
- ['.hero .logo','#hTitle','#hLead','.hero .ctas'].forEach((q,i)=>{const e=document.querySelector(q);if(e){e.classList.add('h-in');e.style.setProperty('--d',(120+i*140)+'ms')}});
- const GROUPS=['.story>*','.vm article','.audience>div','.method>div','.problems .row>div','.problems li','.svc-head>*','.svc','.journey .wrap>h2','.journey .wrap>p','.steps li','.cta .wrap>*','footer .wrap>*'];
+ ['.hero .logo','.hero .kicker','.hero h1','.hero .lead','.hero .ctas'].forEach((q,i)=>{const e=document.querySelector(q);if(e){e.classList.add('h-in');e.style.setProperty('--d',(120+i*140)+'ms')}});
+ const GROUPS=['.story>*','.vm article','.method>div','.why-text>*','.signs','.svc-head>*','.side','.journey .wrap>h2','.steps li','.scope','.free-head>*','.paths>div','.partners .row>div','.faq>div','.cta .wrap>*'];
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
  const scan=()=>GROUPS.forEach(q=>{let i=0;document.querySelectorAll(q).forEach(el=>{if(el.classList.contains('rv'))return;el.classList.add('rv');el.style.setProperty('--d',Math.min(i++,6)*90+'ms');io.observe(el)})});
  scan();
  const steps=document.querySelector('.steps');if(steps)io.observe(steps);
- // services and problems re-render when content changes
- const mo=new MutationObserver(scan);['svcList','probs'].forEach(id=>{const n=document.getElementById(id);if(n)mo.observe(n,{childList:true})});
  // gentle parallax on the hero
  const boat=document.querySelector('.boat-wrap'),rings=[...document.querySelectorAll('.ring')];let tick=false,boatReady=false;
  if(boat)boat.addEventListener('animationend',()=>{boat.style.animation='none';boat.style.opacity='1';boatReady=true});
